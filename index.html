@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumple Cele!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="card-wrapper">
+        <div class="card" id="birthdayCard" onclick="revealCelebration()">
+            <div class="card-inner">
+                <div class="front-content">
+                    <img src="foto.jpeg" alt="Cele" class="profile-photo">
+                    <h2 class="initial-greeting">Para Cele</h2>
+                    <span class="click-hint">Toca para descubrir</span>
+                </div>
+                <div class="back-content">
+                    <div class="message-area">
+                        <svg class="line-svg" viewBox="0 0 300 100">
+                            <path class="line-path" d="M 10 20 L 290 20 C 290 20 290 80 10 80"></path>
+                        </svg>
+                        <p class="final-message">
+                            Feliz cumpleaños, Cele. <br>
+                            Que la vida te sorprenda con aquello que anhelas, te impulse a ir por más y te rodee de la felicidad que solo vos sabés construir. <br>
+                            ¡Por un año increíble!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="sparkle-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

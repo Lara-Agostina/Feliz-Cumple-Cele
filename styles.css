@@ -1,0 +1,205 @@
+:root {
+    --primary-color: #ff6f61; /* Coral */
+    --secondary-color: #3a3a3a; /* Gris oscuro */
+    --text-light: #f0f0f0;
+    --text-dark: #2c2c2c;
+    --bg-dark: #1a1a1a;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-dark);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-light);
+    overflow: hidden;
+}
+
+.card-wrapper {
+    perspective: 1000px;
+    position: relative;
+    width: 340px;
+    height: 480px;
+    cursor: pointer;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto elástico */
+    transform-style: preserve-3d;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+.front-content, .back-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    background: var(--secondary-color);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.front-content {
+    background: linear-gradient(135deg, var(--secondary-color), #2b2b2b);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--primary-color);
+    margin-bottom: 25px;
+    box-shadow: 0 0 0 5px rgba(255, 111, 97, 0.3); /* Anillo exterior */
+}
+
+.initial-greeting {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.click-hint {
+    font-size: 0.9rem;
+    margin-top: 15px;
+    opacity: 0.7;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+.back-content {
+    transform: rotateY(180deg);
+    background: linear-gradient(45deg, var(--primary-color), #ff9a8d);
+    color: var(--text-light);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    justify-content: space-around; /* Distribuye el espacio */
+    padding: 30px;
+}
+
+.message-area {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.line-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 90%;
+    pointer-events: none; /* No interfiere con el texto */
+    overflow: visible;
+}
+
+.line-path {
+    fill: none;
+    stroke: var(--text-light);
+    stroke-width: 3;
+    stroke-dasharray: 600; /* Longitud del trazo */
+    stroke-dashoffset: 600; /* Oculta el trazo inicialmente */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke-dashoffset 2s ease-out; /* Animación de dibujo */
+}
+
+.card.flipped .line-path {
+    stroke-dashoffset: 0; /* Muestra el trazo al voltear */
+}
+
+.final-message {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeInMessage 1.5s forwards 1s; /* Retraso para aparecer después del trazo */
+}
+
+@keyframes fadeInMessage {
+    to { opacity: 1; }
+}
+
+/* Efecto de partículas */
+.sparkle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: fadeAndMove 1s forwards;
+    pointer-events: none;
+}
+
+@keyframes fadeAndMove {
+    0% { transform: translate(var(--x), var(--y)) scale(0); opacity: 1; }
+    50% { transform: translate(var(--x), var(--y-mid)) scale(1); }
+    100% { transform: translate(var(--x-end), var(--y-end)) scale(0); opacity: 0; }
+}
+
+/* Efecto Glitch (opcional, para añadir un toque moderno) */
+.card.glitch::before, .card.glitch::after {
+    content: attr(data-glitch);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    border-radius: 20px;
+    transition: all 0.1s ease;
+    z-index: -1;
+}
+
+.card.glitch::before {
+    left: -2px;
+    text-shadow: 2px 0 var(--primary-color);
+    clip: rect(44px, 450px, 56px, 0);
+}
+
+.card.glitch::after {
+    left: 2px;
+    text-shadow: -2px 0 #0ff;
+    clip: rect(85px, 450px, 140px, 0);
+}
+
+.card.glitch {
+    animation: glitch-animation 0.3s steps(10) infinite;
+}
+
+@keyframes glitch-animation {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
